@@ -22,3 +22,22 @@ pub fn system_sounds() -> Vec<SystemSound> {
     sounds.sort_by(|a, b| a.name.cmp(&b.name));
     sounds
 }
+
+/// Show or hide the Dock icon (and app menu). Hidden = accessory app: only the tray icon remains.
+/// Must be called from the main thread; otherwise it does nothing.
+pub fn set_dock_visible(visible: bool) {
+    use objc2_app_kit::{NSApplication, NSApplicationActivationPolicy};
+    use objc2_foundation::MainThreadMarker;
+
+    let Some(mtm) = MainThreadMarker::new() else {
+        return;
+    };
+    let app = NSApplication::sharedApplication(mtm);
+    if visible {
+        app.setActivationPolicy(NSApplicationActivationPolicy::Regular);
+        #[allow(deprecated)]
+        app.activateIgnoringOtherApps(true);
+    } else {
+        app.setActivationPolicy(NSApplicationActivationPolicy::Accessory);
+    }
+}

@@ -41,6 +41,10 @@ impl App {
         } else {
             None
         };
+        if tray.is_some() {
+            // Starting in the tray: no Dock icon until the window is shown.
+            platform::set_dock_visible(false);
+        }
         Self {
             ctl,
             sounds: platform::system_sounds(),
@@ -58,6 +62,8 @@ impl App {
 
     fn set_visible(&mut self, ctx: &egui::Context, visible: bool) {
         self.visible = visible;
+        // Dock icon follows the window; the tray icon stays as the way back in.
+        platform::set_dock_visible(visible);
         ctx.send_viewport_cmd(egui::ViewportCommand::Visible(visible));
         if visible {
             if let Some(center) = egui::ViewportCommand::center_on_screen(ctx) {

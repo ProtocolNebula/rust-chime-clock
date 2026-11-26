@@ -11,9 +11,9 @@ pub struct SystemSound {
 #[cfg(target_os = "macos")]
 mod macos;
 #[cfg(target_os = "macos")]
-pub use macos::{default_sound_name, system_sounds};
+pub use macos::{default_sound_name, set_dock_visible, system_sounds};
 
 #[cfg(not(target_os = "macos"))]
 mod fallback;
 #[cfg(not(target_os = "macos"))]
-pub use fallback::{default_sound_name, system_sounds};
+pub use fallback::{default_sound_name, set_dock_visible, system_sounds};
