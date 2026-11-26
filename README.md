@@ -22,6 +22,15 @@ cargo run --release
 
 Build a binary at `target/release/chime-clock`. Tests: `cargo test`.
 
+## Install as a macOS app
+
+```sh
+./scripts/bundle-macos.sh
+cp -R "dist/Chime Clock.app" /Applications/
+```
+
+The bundle is ad-hoc signed for this Mac. If Gatekeeper complains after copying it to another Mac, right click the app and choose Open.
+
 ## Settings file
 
 `~/Library/Application Support/chime-clock/settings.json` (JSON, safe to edit while the app is closed).
