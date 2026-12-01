@@ -3,6 +3,8 @@
 Tiny menu bar clock that plays a chime every 15 minutes, every 30 minutes or every hour.
 Written in Rust (egui + tray-icon + rodio). macOS today, structured to port to Windows.
 
+![App with tray icon preview](docs/github/images/preview.webp)
+
 ## Features
 
 - Pick a system sound or any custom audio file (wav, mp3, aiff, flac, ogg, m4a), with a Test button.
