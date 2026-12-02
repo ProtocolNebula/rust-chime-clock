@@ -12,6 +12,7 @@ Small Rust desktop app (egui + tray-icon + rodio) that chimes on quarter hours. 
 - Test: `cargo test` (must pass before finishing any change)
 - Run: `cargo run --release`
 - Lint: `cargo clippy` and `cargo fmt` if available
+- Release: see the Release section in `README.md`. Scripts: `scripts/bundle-macos.sh` (app), `scripts/make-dmg.sh` (DMG), `scripts/release-macos.sh` (local publish via `gh`).
 
 ## Layout (MVC)
 
@@ -43,6 +44,15 @@ Small Rust desktop app (egui + tray-icon + rodio) that chimes on quarter hours. 
 - Test sound ignores mute.
 - Tray icon is a generated template image (black + alpha) in `view/tray.rs`; muted draws a diagonal stroke.
 - AIFF decoding (macOS system sounds) needs the direct `symphonia` dependency with the `aiff` feature. A unit test decodes all system sounds.
+
+## Release
+
+- Version is `version` in `Cargo.toml`. Release tag is `v<version>`; `release.yml` fails if they differ.
+- Bump with `cargo release <level>` (config in `release.toml`: `publish = false`, tag `v{{version}}`, push on). Dry run by default; `--execute` releases. Never publish to crates.io.
+- Release paths: GitHub Actions `.github/workflows/release.yml` (tag push or `workflow_dispatch`) and local `scripts/release-macos.sh`. Both use `scripts/bundle-macos.sh` and `scripts/make-dmg.sh`. Keep them in sync.
+- Builds are ad-hoc signed. Do not add signing or notarization secrets without updating the README Release section.
+- Action versions are major-pinned (`actions/checkout@v4`, `Swatinem/rust-cache@v2`). Keep this in mind when bumping.
+- Any change to release flow must update the README Release section in the same change.
 
 ## Style
 

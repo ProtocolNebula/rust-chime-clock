@@ -33,6 +33,52 @@ cp -R "dist/Chime Clock.app" /Applications/
 
 The bundle is ad-hoc signed for this Mac. If Gatekeeper complains after copying it to another Mac, right click the app and choose Open.
 
+## Release
+
+A release is a GitHub release tagged `v<version>` with a `Chime-Clock-<version>-<arch>.dmg` attached.
+
+Notes:
+
+> - Manual runs need `release.yml` on the default branch.
+> - The DMG is built for the arch of the machine running the build. The GitHub runner is Apple Silicon, so Intel Macs are not covered yet.
+> - Re-running a release for an existing tag replaces the DMG asset.
+> - Builds are ad-hoc signed, not notarized. Users may need right click, Open on first launch.
+
+
+1. Bump the version with cargo-release (install once: `cargo install cargo-release --version 0.25.20 --locked`). It updates `Cargo.toml`, commits, tags `v<version>` and pushes. Pushing the tag starts the Actions release.
+
+```sh
+cargo release patch            # dry run, shows the plan
+cargo release patch --execute  # bump 0.1.0 -> 0.1.1, commit, tag, push
+```
+
+`patch`, `minor` or `major` picks the bump. Settings live in `release.toml`. The working tree must be clean.
+
+2. Or publish manually with one of these:
+
+### Automatic, on tag push (GitHub Actions):
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+### Manual, from GitHub Actions via `gh` (builds the selected branch and creates the tag if missing):
+
+```sh
+gh workflow run release.yml -f tag=v0.1.0
+gh run watch
+```
+
+### Local, from your Mac without Actions:
+
+```sh
+./scripts/release-macos.sh
+```
+
+Requirements: `gh` installed and logged in (`brew install gh && gh auth login`), clean working tree, HEAD pushed to origin.
+
+
 ## Settings file
 
 `~/Library/Application Support/chime-clock/settings.json` (JSON, safe to edit while the app is closed).

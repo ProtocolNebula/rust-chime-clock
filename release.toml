@@ -1,0 +1,6 @@
+# cargo-release settings. Dry run by default: `cargo release patch`, add `--execute` to release.
+# Bumps Cargo.toml, commits, tags v<version> and pushes. Pushing the tag starts .github/workflows/release.yml.
+publish = false
+push = true
+tag = true
+tag-name = "v{{version}}"
