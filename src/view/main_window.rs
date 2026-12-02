@@ -24,7 +24,7 @@ pub fn apply_style(ctx: &egui::Context) {
         w.open.rounding = rounding;
         style.visuals.selection.bg_fill = ACCENT;
         style.visuals.selection.stroke =
-            egui::Stroke::new(1.0, Color32::from_rgb(0x1E, 0x16, 0x05));
+            egui::Stroke::new(1.0_f32, Color32::from_rgb(0x1E, 0x16, 0x05));
         style.visuals.panel_fill = Color32::from_rgb(0x1B, 0x1C, 0x20);
         style.visuals.window_rounding = egui::Rounding::same(10.0);
     });
